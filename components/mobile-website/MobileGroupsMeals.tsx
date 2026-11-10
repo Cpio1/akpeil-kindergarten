@@ -1,15 +1,16 @@
 "use client";
 
-import { siteConfig } from "@/lib/site-config";
+import { groupCount, siteConfig } from "@/lib/site-config";
 import { useLanguage } from "../shared/LanguageProvider";
 import { Reveal } from "../shared/Reveal";
 import { LanguageIcon, UsersIcon } from "../shared/Icons";
 import { mealIcons } from "../shared/meals";
 import { Star, Sun } from "../shared/Decor";
+import { groupAccentColors } from "../shared/groups";
 
 export function MobileGroupsMeals() {
   const { t } = useLanguage();
-  const { groups, mealsPerDay } = siteConfig.stats;
+  const { mealsPerDay } = siteConfig.stats;
 
   return (
     <section id="groups" aria-labelledby="m-groups-title" className="relative overflow-hidden py-12">
@@ -23,15 +24,15 @@ export function MobileGroupsMeals() {
           </h2>
         </Reveal>
 
-        <Reveal className="mt-6 rounded-[120px_120px_32px_32px] bg-sun-soft px-5 pt-8 pb-6 text-center">
+        <Reveal className="mt-6 rounded-[120px_120px_32px_32px] bg-sun-soft px-4 pt-8 pb-6 text-center">
           <div className="relative mx-auto grid size-28 place-items-center">
             <Sun className="absolute inset-0 size-full animate-spin-slow" />
             <span className="relative font-display text-5xl leading-none font-black" aria-hidden="true">
-              {groups}
+              {groupCount}
             </span>
           </div>
           <h3 className="mt-2 text-xl font-extrabold">
-            <span className="sr-only">{groups} </span>
+            <span className="sr-only">{groupCount} </span>
             {t.groups.groupsTitle}
           </h3>
           <ul className="mt-3 grid gap-2 text-left">
@@ -44,6 +45,17 @@ export function MobileGroupsMeals() {
               {t.groups.groupsFacts[1]}
             </li>
           </ul>
+          <ol aria-label={t.groups.groupsListLabel} className="mt-4 grid grid-cols-2 gap-2 text-left">
+            {siteConfig.groupNames.map((name, i) => (
+              <li
+                key={name}
+                className="flex min-w-0 items-center rounded-2xl border-l-4 bg-milk py-2.5 pr-2 pl-2.5 text-sm leading-snug font-bold text-cocoa shadow-soft"
+                style={{ borderLeftColor: groupAccentColors[i % groupAccentColors.length] }}
+              >
+                {t.groups.groupName(name)}
+              </li>
+            ))}
+          </ol>
           <p className="mt-4 text-left leading-relaxed text-cocoa-soft">{t.groups.groupsText}</p>
         </Reveal>
 
