@@ -3,8 +3,8 @@
 import { mainPhoto } from "@/lib/photos";
 import { siteConfig } from "@/lib/site-config";
 import { useLanguage } from "../shared/LanguageProvider";
-import { PhotoFrame } from "../shared/PhotoFrame";
-import { Cloud, Flower, Star, Sun } from "../shared/Decor";
+import { CloudFrame } from "../shared/PhotoFrame";
+import { Cloud, Flower, Star } from "../shared/Decor";
 
 /** Формы плашек с фактами — у каждой своя. */
 const factShapes = [
@@ -60,21 +60,14 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[26rem]">
-          {/* Мягкая подложка-облако за аркой */}
-          <div aria-hidden="true" className="shape-blob absolute -inset-x-6 top-10 -bottom-4 bg-apricot-mist" />
-          <Sun className="absolute -top-5 -right-8 z-10 size-24 animate-spin-slow" />
-          <Flower className="absolute -bottom-3 -left-8 z-10 size-14 animate-spin-slow" color="#F47C60" />
-          <PhotoFrame
-            photo={mainPhoto}
-            alt={t.hero.photoAlt}
-            pendingLabel={t.about.photoPending}
-            sizes="(min-width: 1280px) 416px, 34vw"
-            eager
-            containPadding="p-[11%]"
-            className="shape-arch aspect-square border border-line-soft max-h-[calc(100svh-var(--header-h)-7rem)] min-h-[20rem] w-full shadow-lift"
-          />
-        </div>
+        <CloudFrame
+          photo={mainPhoto}
+          alt={t.hero.photoAlt}
+          pendingLabel={t.about.photoPending}
+          sizes="(min-width: 1280px) 260px, 20vw"
+          eager
+          className="mx-auto w-[min(100%,28rem,calc((100svh-var(--header-h)-6rem)*1.16))]"
+        />
       </div>
     </section>
   );

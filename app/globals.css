@@ -167,9 +167,6 @@ p {
 }
 
 /* Формы рамок для фотографий и блоков */
-.shape-arch {
-  border-radius: 999px 999px 32px 32px;
-}
 .shape-blob {
   border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%;
 }

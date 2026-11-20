@@ -2,9 +2,9 @@
 
 import { aboutPhoto } from "@/lib/photos";
 import { useLanguage } from "../shared/LanguageProvider";
-import { PhotoFrame } from "../shared/PhotoFrame";
+import { CloudFrame } from "../shared/PhotoFrame";
 import { Reveal } from "../shared/Reveal";
-import { Cloud, Flower, Star } from "../shared/Decor";
+import { Cloud, Flower } from "../shared/Decor";
 
 export function About() {
   const { t } = useLanguage();
@@ -14,18 +14,14 @@ export function About() {
       <Cloud className="absolute top-8 right-[2%] w-20 animate-sway [animation-delay:-3s]" />
 
       <div className="mx-auto grid max-w-6xl grid-cols-[0.85fr_1.15fr] items-center gap-14 px-6 xl:px-8">
-        <Reveal className="relative mx-auto w-full max-w-[24rem]">
-          {/* Смещённая контурная фигура создаёт мягкую асимметрию */}
-          <div aria-hidden="true" className="shape-petal absolute inset-0 translate-x-4 translate-y-4 border-2 border-coral/70" />
-          <Flower className="absolute -top-6 -left-6 z-10 size-14 animate-spin-slow" color="#F6C453" />
-          <Star className="absolute -right-7 bottom-10 size-6 animate-twinkle" color="#F47C60" />
-          <PhotoFrame
+        <Reveal className="mx-auto w-full">
+          <CloudFrame
             photo={aboutPhoto}
             alt={t.about.photoAlt}
             pendingLabel={t.about.photoPending}
-            sizes="(min-width: 1280px) 384px, 30vw"
-            containPadding="p-[7%]"
-            className="shape-petal aspect-square border border-line-soft max-h-[calc(100svh-var(--header-h)-8rem)] min-h-[18rem] w-full shadow-lift"
+            sizes="(min-width: 1280px) 240px, 18vw"
+            mirrored
+            className="mx-auto w-[min(100%,26rem,calc((100svh-var(--header-h)-7rem)*1.16))]"
           />
         </Reveal>
 

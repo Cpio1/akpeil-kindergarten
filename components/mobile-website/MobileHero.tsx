@@ -3,8 +3,8 @@
 import { mainPhoto } from "@/lib/photos";
 import { siteConfig } from "@/lib/site-config";
 import { useLanguage } from "../shared/LanguageProvider";
-import { PhotoFrame } from "../shared/PhotoFrame";
-import { Cloud, Flower, Sun } from "../shared/Decor";
+import { CloudFrame } from "../shared/PhotoFrame";
+import { Cloud, Flower } from "../shared/Decor";
 
 const factShapes = [
   "rounded-[24px_24px_24px_6px] bg-sun",
@@ -47,19 +47,15 @@ export function MobileHero() {
           </a>
         </div>
 
-        <div className="relative mx-auto mt-8 w-[80%] max-w-[21rem]">
-          <div aria-hidden="true" className="shape-blob absolute -inset-x-3 top-8 -bottom-3 bg-apricot-mist" />
-          <Sun className="absolute -top-3 -right-4 z-10 size-12 animate-spin-slow" />
-          <PhotoFrame
-            photo={mainPhoto}
-            alt={t.hero.photoAlt}
-            pendingLabel={t.about.photoPending}
-            sizes="(min-width: 640px) 336px, 80vw"
-            eager
-            containPadding="p-[11%]"
-            className="shape-arch aspect-square w-full border border-line-soft shadow-lift"
-          />
-        </div>
+        <CloudFrame
+          photo={mainPhoto}
+          alt={t.hero.photoAlt}
+          pendingLabel={t.about.photoPending}
+          sizes="(min-width: 640px) 200px, 50vw"
+          eager
+          compact
+          className="mx-auto mt-7 w-[90%] max-w-[22rem]"
+        />
 
         <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {t.hero.facts.map((fact, i) => (

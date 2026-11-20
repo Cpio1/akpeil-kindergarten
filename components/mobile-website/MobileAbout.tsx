@@ -2,7 +2,7 @@
 
 import { aboutPhoto } from "@/lib/photos";
 import { useLanguage } from "../shared/LanguageProvider";
-import { PhotoFrame } from "../shared/PhotoFrame";
+import { CloudFrame } from "../shared/PhotoFrame";
 import { Reveal } from "../shared/Reveal";
 import { Flower } from "../shared/Decor";
 
@@ -19,16 +19,15 @@ export function MobileAbout() {
           </h2>
         </Reveal>
 
-        <Reveal className="relative mx-auto mt-6 w-[76%] max-w-[19rem]">
-          <div aria-hidden="true" className="shape-petal absolute inset-0 translate-x-3 translate-y-3 border-2 border-coral/70" />
-          <Flower className="absolute -top-3 -left-3 z-10 size-8 animate-spin-slow" color="#F6C453" />
-          <PhotoFrame
+        <Reveal className="mt-6">
+          <CloudFrame
             photo={aboutPhoto}
             alt={t.about.photoAlt}
             pendingLabel={t.about.photoPending}
-            sizes="(min-width: 640px) 304px, 76vw"
-            containPadding="p-[7%]"
-            className="shape-petal aspect-square w-full border border-line-soft shadow-lift"
+            sizes="(min-width: 640px) 190px, 48vw"
+            mirrored
+            compact
+            className="mx-auto w-[86%] max-w-[20rem]"
           />
         </Reveal>
 
