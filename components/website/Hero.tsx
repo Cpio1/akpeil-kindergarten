@@ -18,9 +18,9 @@ export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-[var(--header-h)]">
-      <Cloud className="absolute top-[calc(var(--header-h)+2.5rem)] left-[3%] w-28 animate-sway" />
-      <Star className="absolute bottom-16 left-[44%] size-5 animate-twinkle" color="#F47C60" />
+    <section id="home" aria-labelledby="hero-title" className="glow-a relative overflow-hidden pt-[var(--header-h)]">
+      <Cloud className="absolute bottom-10 left-[1.5%] w-20 animate-sway" />
+      <Star className="absolute top-[calc(var(--header-h)+2rem)] right-[2.5%] size-5 animate-twinkle" color="#F47C60" />
 
       <div className="mx-auto grid max-w-6xl grid-cols-[1.08fr_0.92fr] items-center gap-10 px-6 py-10 xl:px-8 min-[1400px]:py-14">
         <div className="relative z-10">
@@ -62,10 +62,9 @@ export function Hero() {
 
         <div className="relative mx-auto w-full max-w-[26rem]">
           {/* Мягкая подложка-облако за аркой */}
-          <div aria-hidden="true" className="shape-blob absolute -inset-x-6 top-10 -bottom-4 bg-apricot" />
+          <div aria-hidden="true" className="shape-blob absolute -inset-x-6 top-10 -bottom-4 bg-apricot-mist" />
           <Sun className="absolute -top-5 -right-8 z-10 size-24 animate-spin-slow" />
           <Flower className="absolute -bottom-3 -left-8 z-10 size-14 animate-spin-slow" color="#F47C60" />
-          <Star className="absolute top-1/3 -left-10 size-6 animate-twinkle" color="#A8C69F" />
           <PhotoFrame
             photo={mainPhoto}
             alt={t.hero.photoAlt}
@@ -73,7 +72,7 @@ export function Hero() {
             sizes="(min-width: 1280px) 416px, 34vw"
             eager
             containPadding="p-[11%]"
-            className="shape-arch aspect-square max-h-[calc(100svh-var(--header-h)-7rem)] min-h-[20rem] w-full shadow-lift"
+            className="shape-arch aspect-square border border-line-soft max-h-[calc(100svh-var(--header-h)-7rem)] min-h-[20rem] w-full shadow-lift"
           />
         </div>
       </div>

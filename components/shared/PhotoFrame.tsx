@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Photo } from "@/lib/photos";
 import { CameraIcon } from "./Icons";
-import { Flower, Sun } from "./Decor";
+import { Flower } from "./Decor";
 
 type PhotoFrameProps = {
   photo: Photo | null;
@@ -31,7 +31,7 @@ export function PhotoFrame({
 }: PhotoFrameProps) {
   const contain = photo?.fit === "contain";
   return (
-    <div className={`relative overflow-hidden bg-apricot-soft ${className}`}>
+    <div className={`relative overflow-hidden bg-surface ${className}`}>
       {photo && contain ? (
         <div className={`absolute inset-0 ${containPadding}`}>
           <div className="relative size-full">
@@ -70,11 +70,10 @@ export function PhotoPlaceholder({ label, compact = false }: { label: string; co
     <div
       role="img"
       aria-label={label}
-      className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-sun-soft via-apricot-soft to-coral-soft p-4 text-center"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-apricot-mist p-4 text-center"
     >
       {/* Большие рамки уже окружены декоративным солнцем, поэтому внутри — только цветок. */}
-      {compact && <Sun className="absolute -top-3 -right-3 size-14" />}
-      <Flower className={`absolute ${compact ? "bottom-2 left-2 size-8" : "bottom-[10%] left-[12%] size-12"}`} />
+      <Flower className={`absolute ${compact ? "bottom-3 left-3 size-6" : "bottom-[10%] left-[12%] size-10"}`} />
       <span className="relative grid size-12 place-items-center rounded-full bg-milk text-terracotta-deep shadow-soft">
         <CameraIcon className="size-6" />
       </span>

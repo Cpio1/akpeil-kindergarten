@@ -33,10 +33,10 @@ export function Gallery() {
       ref={sectionRef}
       id="gallery"
       aria-labelledby="gallery-title"
-      className="relative overflow-hidden bg-sun-soft py-12 min-[1400px]:py-16"
+      className="glow-a relative overflow-hidden py-12 min-[1400px]:py-16"
     >
-      <Cloud className="absolute top-3 right-[24%] w-20 animate-sway" />
-      <Star className="absolute top-8 left-[3%] size-6 animate-twinkle" color="#F47C60" />
+      <Cloud className="absolute bottom-6 right-[1.5%] w-16 animate-sway" />
+      <Star className="absolute top-10 left-[2.5%] size-6 animate-twinkle" color="#F47C60" />
 
       <div className="mx-auto max-w-6xl px-6 xl:px-8">
         <div className="flex items-end justify-between gap-6">
@@ -63,7 +63,7 @@ export function Gallery() {
         {total === 0 ? (
           <ul className="mt-7 grid grid-cols-3 gap-5">
             {tileShapes.map((shape, i) => (
-              <li key={i} className={`relative aspect-[4/3] max-h-[calc((100svh-var(--header-h)-15rem)/2)] w-full overflow-hidden ${shape}`}>
+              <li key={i} className={`relative aspect-[4/3] max-h-[calc((100svh-var(--header-h)-15rem)/2)] w-full overflow-hidden border border-line-soft ${shape}`}>
                 <PhotoPlaceholder label={t.gallery.placeholder} compact />
               </li>
             ))}
@@ -81,7 +81,7 @@ export function Gallery() {
                     onClick={() => setOpenIndex(i)}
                     aria-label={t.gallery.openPhoto(i + 1)}
                     aria-haspopup="dialog"
-                    className={`group relative block aspect-[4/3] max-h-[calc((100svh-var(--header-h)-15rem)/2)] w-full overflow-hidden bg-apricot-soft shadow-soft transition hover:-translate-y-1 hover:shadow-lift ${tileShapes[i % tileShapes.length]}`}
+                    className={`group relative block aspect-[4/3] max-h-[calc((100svh-var(--header-h)-15rem)/2)] w-full overflow-hidden border border-line-soft bg-apricot-mist shadow-soft transition hover:-translate-y-1 hover:shadow-lift ${tileShapes[i % tileShapes.length]}`}
                   >
                     <Image
                       src={photo.src}

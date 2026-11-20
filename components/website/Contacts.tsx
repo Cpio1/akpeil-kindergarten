@@ -4,7 +4,7 @@ import { address, mapLink, schedule, siteConfig } from "@/lib/site-config";
 import { useLanguage } from "../shared/LanguageProvider";
 import { Reveal } from "../shared/Reveal";
 import { ClockIcon, HomeIcon, InstagramIcon, MapPinIcon, PhoneIcon, WhatsappIcon } from "../shared/Icons";
-import { Cloud, Flower, Sun } from "../shared/Decor";
+import { Cloud, Sun } from "../shared/Decor";
 
 export function Contacts() {
   const { t, lang } = useLanguage();
@@ -41,8 +41,8 @@ export function Contacts() {
   ];
 
   return (
-    <section id="contacts" aria-labelledby="contacts-title" className="relative overflow-hidden bg-coral-tint py-16 min-[1400px]:py-20">
-      <Cloud className="absolute top-10 right-[6%] w-28 animate-sway [animation-delay:-2s]" />
+    <section id="contacts" aria-labelledby="contacts-title" className="glow-b relative overflow-hidden py-16 min-[1400px]:py-20">
+      <Cloud className="absolute top-10 right-[2%] w-20 animate-sway [animation-delay:-2s]" />
 
       <div className="mx-auto max-w-6xl px-6 xl:px-8">
         <Reveal className="text-center">
@@ -53,7 +53,7 @@ export function Contacts() {
         </Reveal>
 
         <div className="mt-10 grid grid-cols-[1.25fr_0.75fr] gap-6">
-          <Reveal className="rounded-[40px_40px_40px_120px] bg-milk px-9 py-8 shadow-soft">
+          <Reveal className="rounded-[40px_40px_40px_120px] border border-line-soft bg-surface shadow-soft px-9 py-8">
             <dl className="grid gap-5">
               {rows.map(({ Icon, tone, label, value }) => (
                 <div key={label} className="flex gap-4">
@@ -69,9 +69,8 @@ export function Contacts() {
             </dl>
           </Reveal>
 
-          <Reveal delay={120} className="relative flex flex-col justify-center gap-3 rounded-[160px_160px_40px_40px] bg-apricot px-9 pt-16 pb-9">
+          <Reveal delay={120} className="relative flex flex-col justify-center gap-3 rounded-[160px_160px_40px_40px] border border-line-soft bg-apricot-mist px-9 pt-16 pb-9">
             <Sun className="absolute -top-6 left-1/2 size-16 -translate-x-1/2 animate-spin-slow" />
-            <Flower className="absolute right-6 bottom-5 size-8 animate-spin-slow" color="#FFFBF5" />
             <a
               href={siteConfig.phone.href}
               className="flex items-center justify-center gap-2.5 rounded-full bg-terracotta px-6 py-3.5 font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-terracotta-deep hover:shadow-lift"
@@ -83,7 +82,7 @@ export function Contacts() {
               href={siteConfig.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 rounded-full bg-milk px-6 py-3.5 font-semibold text-cocoa shadow-soft transition hover:-translate-y-0.5 hover:bg-sun-soft hover:shadow-lift"
+              className="flex items-center justify-center gap-2.5 rounded-full border border-line-soft bg-surface px-6 py-3.5 font-semibold text-cocoa shadow-soft transition hover:-translate-y-0.5 hover:bg-sun-soft hover:shadow-lift"
             >
               <InstagramIcon className="size-5" />
               {c.instagram}
@@ -96,7 +95,7 @@ export function Contacts() {
                 href={siteConfig.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 rounded-full bg-milk px-6 py-3.5 font-semibold text-cocoa shadow-soft transition hover:-translate-y-0.5 hover:bg-sun-soft hover:shadow-lift"
+                className="flex items-center justify-center gap-2.5 rounded-full border border-line-soft bg-surface px-6 py-3.5 font-semibold text-cocoa shadow-soft transition hover:-translate-y-0.5 hover:bg-sun-soft hover:shadow-lift"
               >
                 <WhatsappIcon className="size-5" />
                 {c.whatsapp}
@@ -107,7 +106,7 @@ export function Contacts() {
               href={mapLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 rounded-full border-2 border-terracotta bg-milk px-6 py-3 font-semibold text-terracotta-deep transition hover:-translate-y-0.5 hover:bg-milk"
+              className="flex items-center justify-center gap-2.5 rounded-full border-2 border-terracotta bg-surface px-6 py-3 font-semibold text-terracotta-deep transition hover:-translate-y-0.5 hover:bg-coral-tint"
             >
               <MapPinIcon className="size-5" />
               {c.map}

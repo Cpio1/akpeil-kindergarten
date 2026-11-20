@@ -22,11 +22,18 @@
   --color-terracotta-deep: #9c3823; /* мелкие подписи и hover кнопок: ≥5.8:1 на светлых фонах */
   --color-line: #f6d9c4;
 
+  /* Поверхности карточек и мягкие фоновые акценты */
+  --color-surface: #ffffff;
+  --color-apricot-mist: #fff3e8; /* спокойные крупные формы */
+  --color-butter: #fff7dc;
+  --color-line-soft: #f8e6d8; /* контуры карточек */
+
   --font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-nunito), var(--font-golos), ui-sans-serif, sans-serif;
 
-  --shadow-soft: 0 10px 30px -14px rgb(73 55 45 / 0.28);
-  --shadow-lift: 0 18px 40px -18px rgb(73 55 45 / 0.38);
+  /* Лёгкие тёплые тени — без серо-коричневых «пятен» */
+  --shadow-soft: 0 1px 2px rgb(183 120 80 / 0.06), 0 8px 24px -12px rgb(214 140 90 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(183 120 80 / 0.06), 0 16px 36px -16px rgb(214 140 90 / 0.4);
 
   --animate-sway: sway 7s ease-in-out infinite;
   --animate-spin-slow: spin 40s linear infinite;
@@ -106,6 +113,44 @@ p {
 
 ::selection {
   background: var(--color-sun-soft);
+}
+
+/*
+ * Фон разделов: общий молочный цвет + мягкие локальные пятна абрикосового и жёлтого.
+ * Пятна затухают задолго до границ раздела, поэтому стыков между секциями нет.
+ */
+.glow-a,
+.glow-b,
+.glow-c {
+  --g-w: 34rem;
+  --g-h: 18rem;
+  --g-w2: 26rem;
+  --g-h2: 14rem;
+}
+.glow-a {
+  background:
+    radial-gradient(var(--g-w) var(--g-h) at 92% 45%, rgb(255 222 196 / 0.55), transparent 70%),
+    radial-gradient(var(--g-w2) var(--g-h2) at 4% 70%, rgb(255 238 186 / 0.5), transparent 70%);
+}
+.glow-b {
+  background:
+    radial-gradient(var(--g-w2) var(--g-h2) at 6% 35%, rgb(255 238 186 / 0.5), transparent 70%),
+    radial-gradient(var(--g-w) var(--g-h) at 96% 65%, rgb(255 222 196 / 0.45), transparent 70%);
+}
+.glow-c {
+  background:
+    radial-gradient(var(--g-w) var(--g-h) at 50% 50%, rgb(255 238 186 / 0.4), transparent 72%),
+    radial-gradient(var(--g-w2) var(--g-h2) at 0% 60%, rgb(255 222 196 / 0.4), transparent 70%);
+}
+@media (max-width: 1023px) {
+  .glow-a,
+  .glow-b,
+  .glow-c {
+    --g-w: 20rem;
+    --g-h: 13rem;
+    --g-w2: 16rem;
+    --g-h2: 11rem;
+  }
 }
 
 /* Мягкое появление при прокрутке (класс ставит компонент Reveal) */

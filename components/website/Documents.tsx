@@ -11,9 +11,9 @@ export function Documents() {
   const url = siteConfig.documentsUrl;
 
   return (
-    <section id="documents" aria-labelledby="documents-title" className="py-14">
+    <section id="documents" aria-labelledby="documents-title" className="glow-c py-14">
       <div className="mx-auto max-w-4xl px-6">
-        <Reveal className="relative flex items-center gap-8 rounded-[48px_48px_48px_12px] border-2 border-coral-soft bg-milk px-10 py-8 shadow-soft">
+        <Reveal className="relative flex items-center gap-8 rounded-[48px_48px_48px_12px] border border-line-soft bg-surface px-10 py-8 shadow-soft">
           <Star className="absolute -top-3 right-14 size-6 animate-twinkle" />
           <div className="shape-blob grid size-24 shrink-0 place-items-center bg-sun text-terracotta-deep">
             <FolderIcon className="size-11" />

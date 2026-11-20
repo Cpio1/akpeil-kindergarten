@@ -4,7 +4,7 @@ import { mainPhoto } from "@/lib/photos";
 import { siteConfig } from "@/lib/site-config";
 import { useLanguage } from "../shared/LanguageProvider";
 import { PhotoFrame } from "../shared/PhotoFrame";
-import { Cloud, Flower, Star, Sun } from "../shared/Decor";
+import { Cloud, Flower, Sun } from "../shared/Decor";
 
 const factShapes = [
   "rounded-[24px_24px_24px_6px] bg-sun",
@@ -17,8 +17,8 @@ export function MobileHero() {
   const { t } = useLanguage();
 
   return (
-    <section id="home" aria-labelledby="m-hero-title" className="relative overflow-hidden pt-[var(--header-h)]">
-      <Cloud className="absolute top-[calc(var(--header-h)+0.75rem)] -right-4 w-20 animate-sway" />
+    <section id="home" aria-labelledby="m-hero-title" className="glow-a relative overflow-hidden pt-[var(--header-h)]">
+      <Cloud className="absolute top-[calc(var(--header-h)+0.5rem)] -right-3 w-14 animate-sway" />
 
       <div className="mx-auto max-w-2xl px-4 pt-6 pb-10">
         <h1 id="m-hero-title">
@@ -48,9 +48,8 @@ export function MobileHero() {
         </div>
 
         <div className="relative mx-auto mt-8 w-[80%] max-w-[21rem]">
-          <div aria-hidden="true" className="shape-blob absolute -inset-x-4 top-8 -bottom-3 bg-apricot" />
-          <Sun className="absolute -top-4 -right-6 z-10 size-16 animate-spin-slow" />
-          <Star className="absolute top-1/2 -left-6 size-5 animate-twinkle" color="#F47C60" />
+          <div aria-hidden="true" className="shape-blob absolute -inset-x-3 top-8 -bottom-3 bg-apricot-mist" />
+          <Sun className="absolute -top-3 -right-4 z-10 size-12 animate-spin-slow" />
           <PhotoFrame
             photo={mainPhoto}
             alt={t.hero.photoAlt}
@@ -58,7 +57,7 @@ export function MobileHero() {
             sizes="(min-width: 640px) 336px, 80vw"
             eager
             containPadding="p-[11%]"
-            className="shape-arch aspect-square w-full shadow-lift"
+            className="shape-arch aspect-square w-full border border-line-soft shadow-lift"
           />
         </div>
 

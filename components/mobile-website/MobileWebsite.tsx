@@ -32,13 +32,13 @@ export function MobileWebsite() {
         <MobileDocuments />
         <MobileContacts />
       </main>
-      <footer className="bg-cocoa text-milk">
+      <footer className="border-t border-line-soft bg-surface text-cocoa">
         <div className="mx-auto max-w-2xl px-4 py-6 text-center">
           <p className="flex items-center justify-center gap-2 font-display font-bold">
             <Logo className="size-9" />
             {siteConfig.name}
           </p>
-          <p className="mt-1.5 text-sm text-milk">
+          <p className="mt-1.5 text-sm text-cocoa-soft">
             © <CurrentYear /> · {t.footer.note}
           </p>
         </div>

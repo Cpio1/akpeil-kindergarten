@@ -4,13 +4,13 @@ import { aboutPhoto } from "@/lib/photos";
 import { useLanguage } from "../shared/LanguageProvider";
 import { PhotoFrame } from "../shared/PhotoFrame";
 import { Reveal } from "../shared/Reveal";
-import { Flower, Star } from "../shared/Decor";
+import { Flower } from "../shared/Decor";
 
 export function MobileAbout() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" aria-labelledby="m-about-title" className="relative overflow-hidden bg-apricot-soft py-12">
+    <section id="about" aria-labelledby="m-about-title" className="glow-b relative overflow-hidden py-12">
       <div className="mx-auto max-w-2xl px-4">
         <Reveal>
           <p className="text-sm font-semibold text-terracotta-deep">{t.about.eyebrow}</p>
@@ -20,16 +20,15 @@ export function MobileAbout() {
         </Reveal>
 
         <Reveal className="relative mx-auto mt-6 w-[76%] max-w-[19rem]">
-          <div aria-hidden="true" className="shape-petal absolute inset-0 translate-x-3 translate-y-3 border-[3px] border-coral" />
-          <Flower className="absolute -top-4 -left-4 z-10 size-10 animate-spin-slow" color="#F6C453" />
-          <Star className="absolute -right-5 bottom-8 size-5 animate-twinkle" color="#F47C60" />
+          <div aria-hidden="true" className="shape-petal absolute inset-0 translate-x-3 translate-y-3 border-2 border-coral/70" />
+          <Flower className="absolute -top-3 -left-3 z-10 size-8 animate-spin-slow" color="#F6C453" />
           <PhotoFrame
             photo={aboutPhoto}
             alt={t.about.photoAlt}
             pendingLabel={t.about.photoPending}
             sizes="(min-width: 640px) 304px, 76vw"
             containPadding="p-[7%]"
-            className="shape-petal aspect-square w-full shadow-lift"
+            className="shape-petal aspect-square w-full border border-line-soft shadow-lift"
           />
         </Reveal>
 
@@ -38,7 +37,7 @@ export function MobileAbout() {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </Reveal>
-        <p className="shape-cloud mt-5 flex items-center gap-3 bg-milk px-5 py-3.5 font-display text-base font-bold shadow-soft">
+        <p className="shape-cloud mt-5 flex items-center gap-3 px-5 py-3.5 font-display text-base font-bold border border-line-soft bg-surface shadow-soft">
           <Flower className="size-6 shrink-0" color="#A8C69F" />
           {t.about.nameMeaning}
         </p>

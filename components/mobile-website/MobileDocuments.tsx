@@ -11,9 +11,9 @@ export function MobileDocuments() {
   const url = siteConfig.documentsUrl;
 
   return (
-    <section id="documents" aria-labelledby="m-documents-title" className="py-10">
+    <section id="documents" aria-labelledby="m-documents-title" className="glow-c py-10">
       <div className="mx-auto max-w-2xl px-4">
-        <Reveal className="relative rounded-[36px_36px_36px_10px] border-2 border-coral-soft bg-milk px-5 py-6 shadow-soft">
+        <Reveal className="relative rounded-[36px_36px_36px_10px] border border-line-soft bg-surface px-5 py-6 shadow-soft">
           <Star className="absolute -top-2.5 right-8 size-5 animate-twinkle" />
           <div className="flex items-center gap-4">
             <div className="shape-blob grid size-16 shrink-0 place-items-center bg-sun text-terracotta-deep">
