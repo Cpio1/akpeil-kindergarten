@@ -30,24 +30,33 @@ jobs:
           cache-dependency-path: package-lock.json
 
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v6
 
       - name: Install dependencies
         run: npm ci
 
       - name: Build static site
-        # base_path = "/akpeil-kindergarten" для cpio1.github.io/akpeil-kindergarten/
-        # и "" при подключённом собственном домене (CNAME).
+        # Сайт публикуется в корне собственного домена (public/CNAME): без basePath,
+        # поэтому base_path из configure-pages сюда намеренно не передаётся.
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_TELEMETRY_DISABLED: 1
         run: npm run build
+
+      - name: Check artifact contents
+        run: |
+          test -f out/index.html
+          test -f out/.nojekyll
+          test -f out/CNAME
+          test -d out/_next/static
+          test -f out/images/logo.png
+          ! grep -q "/akpeil-kindergarten/" out/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
+          # Иначе .nojekyll (и другие файлы с точкой) не попадут в артефакт.
+          include-hidden-files: true
 
   deploy:
     needs: build
