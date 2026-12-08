@@ -1,4 +1,5 @@
 import generated from "./photos.generated.json";
+import { assetPath } from "./base-path";
 
 /**
  * Фотографии подключаются автоматически (см. scripts/detect-photos.mjs):
@@ -43,6 +44,7 @@ function withPosition(photo: GeneratedPhoto | null): Photo | null {
   const contain = CONTAIN_FILES.has(base.toLowerCase());
   return {
     ...photo,
+    src: assetPath(photo.src),
     position: contain ? "50% 50%" : (positions[photo.file] ?? positions[base] ?? DEFAULT_POSITION),
     fit: contain ? "contain" : "cover",
   };
